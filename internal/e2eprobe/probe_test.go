@@ -3,10 +3,12 @@ package e2eprobe
 import "testing"
 
 func TestAtLeast(t *testing.T) {
-	if !AtLeast(5, 3) {
-		t.Error("got false, want true for 5, 3")
-	}
-	if AtLeast(1, 3) {
-		t.Error("got true, want false for 1, 3")
+	for _, c := range []struct {
+		n, min int
+		want   bool
+	}{{5, 3, true}, {3, 3, true}, {1, 3, false}} {
+		if got := AtLeast(c.n, c.min); got != c.want {
+			t.Errorf("AtLeast(%d, %d): got %v, want %v", c.n, c.min, got, c.want)
+		}
 	}
 }
